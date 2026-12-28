@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Tehila 💗</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:linear-gradient(180deg,#ffe6f2,#fff0f7,#ffe6f2);min-height:100vh;text-align:center;color:#d63384;overflow-x:hidden;padding:30px 20px}
+h1{font-size:42px;margin:20px 0 10px}
+h2{font-size:28px;margin:15px 0}
+p{font-size:18px;line-height:1.6;color:#8a2a5b;max-width:500px;margin:15px auto}
+.card{background:white;border-radius:25px;padding:30px 22px;max-width:520px;margin:25px auto;box-shadow:0 10px 30px rgba(214,51,132,.2)}
+button{background:#ff4da6;color:white;border:none;padding:15px 28px;border-radius:50px;font-size:18px;font-weight:bold;cursor:pointer;margin-top:20px}
+#surprise{display:none}
+.balloon{font-size:45px;animation:float 2s ease-in-out infinite alternate}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-15px)}}
+.confetti{position:fixed;top:-10px;font-size:22px;animation:fall 3s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="balloon">🎈🎂🎈</div>
+<h1>For Tehila 💗</h1>
+<p>I made something small for you. Tap the button.</p>
+<button onclick="openSurprise()">Tap here 🎁</button>
+
+<div id="surprise">
+<div class="card">
+<h2>Happy 14th Birthday Tehila! 🎉</h2>
+<p>Happy birthday to youuu! I hope your day is as sweet, pretty and amazing as you are.</p>
+<p>May this new age bring you plenty happiness, good friends, success in school, and everything your heart wishes for.</p>
+<p>Enjoy your day, birthday girl. You deserve it all! 💗✨</p>
+<p><b>From Destiny</b> 💌</p>
+</div>
+<div class="balloon">🎉💗🎉</div>
+</div>
+
+<script>
+function openSurprise(){
+document.getElementById('surprise').style.display='block';
+for(let i=0;i<70;i++){
+let c=document.createElement('div');
+c.className='confetti';
+c.textContent=['💗','✨','🎉','🌸'][Math.floor(Math.random()*4)];
+c.style.left=Math.random()*100+'vw';
+c.style.animationDelay=Math.random()*1.5+'s';
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),5000);
+}
+window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+}
+</script>
+</body>
+</html>

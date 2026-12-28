@@ -3,42 +3,63 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Tehila 💗</title>
+<title>For Tehillah 💗</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:linear-gradient(180deg,#ffe6f2,#fff0f7,#ffe6f2);min-height:100vh;text-align:center;color:#d63384;overflow-x:hidden;padding:30px 20px}
-h1{font-size:42px;margin:20px 0 10px}
-h2{font-size:28px;margin:15px 0}
-p{font-size:18px;line-height:1.6;color:#8a2a5b;max-width:500px;margin:15px auto}
-.card{background:white;border-radius:25px;padding:30px 22px;max-width:520px;margin:25px auto;box-shadow:0 10px 30px rgba(214,51,132,.2)}
-button{background:#ff4da6;color:white;border:none;padding:15px 28px;border-radius:50px;font-size:18px;font-weight:bold;cursor:pointer;margin-top:20px}
-#surprise{display:none}
-.balloon{font-size:45px;animation:float 2s ease-in-out infinite alternate}
-@keyframes float{from{transform:translateY(0)}to{transform:translateY(-15px)}}
+body{background:linear-gradient(180deg,#ffe6f2,#fff0f7);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;color:#d63384;text-align:center;overflow:hidden}
+.book{width:92vw;max-width:420px;height:560px;perspective:1200px}
+.page{background:white;width:100%;height:100%;border-radius:20px;box-shadow:0 15px 35px rgba(214,51,132,.25);padding:40px 28px;display:none;flex-direction:column;align-items:center;justify-content:center}
+.page.active{display:flex;animation:flip .7s ease}
+@keyframes flip{from{transform:rotateY(-90deg);opacity:0}to{transform:rotateY(0);opacity:1}}
+h1{font-size:42px;margin:15px 0}
+h2{font-size:34px;margin:15px 0;line-height:1.3}
+p{font-size:19px;line-height:1.7;color:#8a2a5b;margin:12px 0}
+.big{font-size:65px}
+button{background:#ff4da6;color:white;border:none;padding:14px 28px;border-radius:50px;font-size:18px;font-weight:bold;margin-top:25px;cursor:pointer}
+small{margin-top:18px;color:#d63384}
 .confetti{position:fixed;top:-10px;font-size:22px;animation:fall 3s linear forwards;pointer-events:none}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 </style>
 </head>
 <body>
-<div class="balloon">🎈🎂🎈</div>
-<h1>For Tehila 💗</h1>
-<p>I made something small for you. Tap the button.</p>
-<button onclick="openSurprise()">Tap here 🎁</button>
+<div class="book">
+<div class="page active">
+<div class="big">🎈🎂🎈</div>
+<h1>For Tehillah 💗</h1>
+<p>I made something small for you.</p>
+<button onclick="nextPage(1)">Open it 🎁</button>
+</div>
 
-<div id="surprise">
-<div class="card">
-<h2>Happy 14th Birthday Tehila! 🎉</h2>
+<div class="page">
+<div class="big">🎉💗🎉</div>
+<h2>Happy 14th Birthday Tehillah!</h2>
+<p>Today is your dayyy!</p>
+<button onclick="nextPage(2)">Flip page ➡️</button>
+</div>
+
+<div class="page">
+<div class="big">🌸✨🌸</div>
 <p>Happy birthday to youuu! I hope your day is as sweet, pretty and amazing as you are.</p>
 <p>May this new age bring you plenty happiness, good friends, success in school, and everything your heart wishes for.</p>
-<p>Enjoy your day, birthday girl. You deserve it all! 💗✨</p>
-<p><b>From Destiny</b> 💌</p>
-</div>
-<div class="balloon">🎉💗🎉</div>
+<button onclick="nextPage(3)">Flip page ➡️</button>
 </div>
 
+<div class="page">
+<div class="big">💌</div>
+<h2>Enjoy your day, birthday girl!</h2>
+<p>You deserve it all 💗</p>
+<p><b>From Destiny</b></p>
+<button onclick="nextPage(0)">Read again ↩️</button>
+</div>
+</div>
+<small>Tap the button to flip the page</small>
+
 <script>
-function openSurprise(){
-document.getElementById('surprise').style.display='block';
+let pages=document.querySelectorAll('.page');
+function nextPage(n){
+pages.forEach(p=>p.classList.remove('active'));
+pages[n].classList.add('active');
+if(n===1){
 for(let i=0;i<70;i++){
 let c=document.createElement('div');
 c.className='confetti';
@@ -48,7 +69,7 @@ c.style.animationDelay=Math.random()*1.5+'s';
 document.body.appendChild(c);
 setTimeout(()=>c.remove(),5000);
 }
-window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+}
 }
 </script>
 </body>
